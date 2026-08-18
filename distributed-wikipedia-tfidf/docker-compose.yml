@@ -1,0 +1,65 @@
+services:
+
+  web_server:
+    build:
+      context: ./webserver
+      dockerfile: Dockerfile
+    container_name: web_server
+    ports:
+      - "8080:80"
+    volumes:
+      - ./share:/share
+    environment:
+      - TZ=Asia/Taipei
+    restart: unless-stopped
+    networks:
+      - cluster_net
+
+  worker1:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: worker1
+    environment:
+      - WORKER_ID=1
+    volumes:
+      - ./share:/share
+    restart: unless-stopped
+    networks:
+      - cluster_net
+    depends_on:
+      - web_server
+
+  worker2:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: worker2
+    environment:
+      - WORKER_ID=2
+    volumes:
+      - ./share:/share
+    restart: unless-stopped
+    networks:
+      - cluster_net
+    depends_on:
+      - web_server
+
+  worker3:
+    build:
+      context: ./worker
+      dockerfile: Dockerfile
+    container_name: worker3
+    environment:
+      - WORKER_ID=3
+    volumes:
+      - ./share:/share
+    restart: unless-stopped
+    networks:
+      - cluster_net
+    depends_on:
+      - web_server
+
+networks:
+  cluster_net:
+    driver: bridge

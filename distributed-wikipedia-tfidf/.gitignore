@@ -1,0 +1,16 @@
+# Runtime task data and worker telemetry
+share/*
+!share/.gitkeep
+
+# Local environment and IDE files
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
