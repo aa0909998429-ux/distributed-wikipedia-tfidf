@@ -72,7 +72,7 @@ docker compose down
 ## 專案結構
 
 ```
-php_cloud_system/
+distributed-wikipedia-tfidf/
 ├── docker-compose.yml
 ├── webserver/
 │   ├── Dockerfile
